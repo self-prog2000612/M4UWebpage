@@ -1,0 +1,73 @@
+/*
+ * Design tokens — single source of truth for colour, type and layout.
+ * Values come straight from the approved design (light = default, dark = toggle).
+ */
+:root {
+  /* colour — light theme */
+  --bg: #fbfaf7;
+  --surface: #f3f1ec;
+  --text: #14213d;
+  --muted: #4e566a;
+  --border: #e2ded5;
+  --accent: #0f766e;
+  --btn: #0f766e;
+  --onBtn: #ffffff;
+  --soft: #e1f0ee;
+  --hot: #b45309;
+  --hotBg: #fef3c7;
+  --band: #14213d;
+
+  /* colours that are the same in both themes (dark bands, live dot) */
+  --on-band: #eef1f7;
+  --on-band-muted: #b5bdcc;
+  --on-band-accent: #5eead4;
+  --on-band-border: rgba(255, 255, 255, 0.14);
+  --on-band-fill: rgba(255, 255, 255, 0.04);
+  --live: #ef4444;
+
+  /* typography */
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-serif: 'Newsreader', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* layout */
+  --container: 1240px;
+  --gutter: 40px;
+  --section-y: 120px; /* vertical rhythm between sections */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e1424;
+  --surface: #141c30;
+  --text: #eef1f7;
+  --muted: #a7b0c2;
+  --border: #273149;
+  --accent: #5eead4;
+  --btn: #5eead4;
+  --onBtn: #062421;
+  --soft: #123238;
+  --hot: #fbbf24;
+  --hotBg: #3a2e0e;
+  --band: #080d1a;
+
+  color-scheme: dark;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --gutter: clamp(20px, 4vw, 36px);
+    --section-y: 88px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --section-y: 56px;
+  }
+}

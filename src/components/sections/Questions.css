@@ -1,0 +1,33 @@
+.questions {
+  padding-top: var(--section-y);
+  padding-bottom: calc(var(--section-y) * 0.47);
+}
+
+.questions__title {
+  margin-bottom: 48px;
+}
+
+.questions__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.questions__card-title {
+  font-size: 25px;
+}
+
+.questions__example {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+@media (max-width: 600px) {
+  .questions__title {
+    margin-bottom: 32px;
+  }
+}

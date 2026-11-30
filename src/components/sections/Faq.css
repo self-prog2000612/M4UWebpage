@@ -1,0 +1,26 @@
+.faq {
+  box-sizing: content-box;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: var(--section-y) var(--gutter);
+}
+
+.faq__title {
+  margin-bottom: 24px;
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--border);
+  padding: 22px 0;
+}
+
+.faq__item summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 18.5px;
+}
+
+.faq__item p {
+  color: var(--muted);
+  margin-top: 10px;
+}

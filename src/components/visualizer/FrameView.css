@@ -1,0 +1,267 @@
+.frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 100%;
+}
+
+.frame__row,
+.frame__list {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.frame__row {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.frame__list {
+  align-items: flex-start;
+}
+
+.frame__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.frame__tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  min-height: 14px;
+  white-space: nowrap;
+}
+
+.frame__grid {
+  display: grid;
+  gap: 6px;
+}
+
+/* ---------- cells ---------- */
+.cell {
+  min-width: var(--cell);
+  height: var(--cell);
+  margin: 0 4px;
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.35s ease;
+}
+
+.frame--large .cell {
+  font-size: 19px;
+}
+
+.frame__row .cell {
+  margin: 0;
+}
+
+.frame__grid .cell {
+  margin: 0;
+  padding: 0;
+}
+
+.cell--narrow {
+  min-width: 14px;
+  padding: 0;
+}
+
+.cell--null {
+  min-width: 44px;
+  font-size: 11px;
+}
+
+.cell--hot {
+  border: 2px solid var(--hot);
+  background: var(--hotBg);
+  color: var(--text);
+}
+.cell--cmp {
+  border: 1.5px solid var(--accent);
+  background: var(--soft);
+  color: var(--text);
+}
+.cell--found {
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--onBtn);
+}
+.cell--done {
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+.cell--dim {
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.45;
+}
+.cell--empty {
+  border: 1.5px dashed var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+.cell--base {
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.cell--gap {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+.cell--isl0 {
+  border: 1.5px solid var(--accent);
+  background: var(--soft);
+  color: var(--text);
+}
+.cell--isl1 {
+  border: 1.5px solid var(--hot);
+  background: var(--hotBg);
+  color: var(--text);
+  opacity: 0.85;
+}
+.cell--isl2 {
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--onBtn);
+}
+
+/* ---------- linked-list arrows ---------- */
+.frame__arrow {
+  width: 28px;
+  height: var(--cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.frame__arrow--hot {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- graph ---------- */
+.graph {
+  position: relative;
+  width: 360px;
+  max-width: 100%;
+  height: 180px;
+}
+
+.graph svg {
+  position: absolute;
+  inset: 0;
+}
+
+.graph__edge {
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.graph__edge--used {
+  stroke: var(--accent);
+}
+
+.cell.graph__node {
+  position: absolute;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.cell.graph__node.node--current {
+  background: var(--hotBg);
+}
+
+.cell.graph__node.node--seen {
+  background: var(--soft);
+}
+
+/* ---------- auxiliary structure + variables ---------- */
+.frame__aux {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-height: 32px;
+}
+
+.frame__aux-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.frame__chip {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1.5px solid var(--hot);
+  background: var(--hotBg);
+}
+
+.frame__aux-empty {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.frame__vars {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.frame__vars strong {
+  color: var(--accent);
+}
+
+/* narrow screens: shrink cells so a row of 9–10 still fits */
+@media (max-width: 600px) {
+  .frame {
+    --cell-max: 36px;
+  }
+  .frame .cell:not(.graph__node):not(.cell--narrow) {
+    min-width: min(var(--cell), var(--cell-max));
+    height: min(var(--cell), var(--cell-max));
+    font-size: 14px;
+    margin-inline: 0;
+    padding: 0 2px;
+  }
+  .frame__row {
+    gap: 4px;
+  }
+  .frame__arrow {
+    width: 16px;
+    height: min(var(--cell), var(--cell-max));
+  }
+  .frame__grid {
+    grid-template-columns: repeat(var(--cols, 5), min(var(--cell), var(--cell-max))) !important;
+  }
+}

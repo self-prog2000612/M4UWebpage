@@ -1,0 +1,31 @@
+.who {
+  padding-top: calc(var(--section-y) * 0.53);
+  padding-bottom: var(--section-y);
+}
+
+.who__title {
+  margin-bottom: 14px;
+}
+
+.who__lead {
+  color: var(--muted);
+  font-size: 19px;
+  margin-bottom: 48px;
+  max-width: 640px;
+}
+
+.who__kicker {
+  margin-bottom: 14px;
+}
+
+.who__card-title {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  .who__lead {
+    font-size: 17px;
+    margin-bottom: 32px;
+  }
+}

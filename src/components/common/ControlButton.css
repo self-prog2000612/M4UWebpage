@@ -1,0 +1,26 @@
+.ctl {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-family: inherit;
+  padding: 0;
+}
+
+.ctl:hover {
+  border-color: var(--accent);
+}
+
+.ctl--primary {
+  background: var(--btn);
+  color: var(--onBtn);
+  border-color: var(--btn);
+}
