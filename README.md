@@ -73,3 +73,5 @@ animated walkthroughs, and `prefers-reduced-motion` support (animations stop and
 The frontend keeps data (`src/data`) separate from presentation (`src/components`), so a backend can later replace
 the static data through a service layer. Not part of this version: APIs, authentication, database, booking/payments,
 dashboards and admin tools.
+
+VERSION 1.0.0
