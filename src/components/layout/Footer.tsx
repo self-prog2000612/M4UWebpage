@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+import { privacyPolicy, termsOfUse } from '../../data/legal'
 import { LINKEDIN_URL } from '../../data/site'
 import './Footer.css'
 
@@ -12,9 +14,8 @@ export function Footer() {
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
-          {/* Privacy and Terms pages are not part of the design yet — see the v1 open questions. */}
-          <a href="#privacy">Privacy</a>
-          <a href="#terms">Terms</a>
+          <Link to={privacyPolicy.path}>Privacy</Link>
+          <Link to={termsOfUse.path}>Terms</Link>
         </div>
       </div>
     </footer>

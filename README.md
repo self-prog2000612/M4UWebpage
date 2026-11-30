@@ -45,15 +45,23 @@ src/
     layout/        Header, Footer
     sections/      one component + stylesheet per page section
     visualizer/    FrameView — renders one step of an algorithm walkthrough
+  pages/           HomePage and LegalPage (Privacy, Terms), wired up with React Router
   data/
     site.ts        contact details (WhatsApp number, LinkedIn) — edit contact info here
     content.ts     page copy
+    legal.ts       Privacy Policy and Terms of Use text
     walkthroughs/  step-by-step data for the 12 problems, 10 patterns and the DP table
   hooks/           theme, reduced-motion, typewriter, carousel and player hooks
   styles/          design tokens + global styles
   types/           shared TypeScript types
   __tests__/       unit tests
 ```
+
+## Deploying
+
+`npm run build` produces a static site in `dist/`. The site uses real URLs (`/privacy`, `/terms`), so the host must
+serve `index.html` for unknown paths (a "single-page app" fallback). Most hosts — Netlify, Vercel, Cloudflare Pages —
+support this with one setting.
 
 ## Accessibility and motion
 

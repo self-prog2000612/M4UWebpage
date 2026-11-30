@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { privacyPolicy, termsOfUse } from '../data/legal'
 import { dpGridFrames } from '../data/walkthroughs/dpGrid'
 import { patterns } from '../data/walkthroughs/patterns'
 import { problems } from '../data/walkthroughs/problems'
@@ -25,6 +26,29 @@ describe('walkthrough data', () => {
     const last = dpGridFrames[dpGridFrames.length - 1]
     expect(last.d[3][5]).toBe(56)
     expect(last.msg).toContain('56')
+  })
+})
+
+describe('legal pages', () => {
+  it.each([privacyPolicy, termsOfUse])('$title is complete', (doc) => {
+    expect(doc.path).toMatch(/^\/[a-z]+$/)
+    expect(doc.sections.length).toBeGreaterThan(3)
+    for (const section of doc.sections) {
+      expect(section.heading.length).toBeGreaterThan(0)
+      expect(section.body.every((p) => p.trim().length > 0)).toBe(true)
+    }
+  })
+
+  it('privacy and terms live at different paths', () => {
+    expect(privacyPolicy.path).not.toBe(termsOfUse.path)
+  })
+
+  it('shows the real contact number, never a placeholder', () => {
+    const text = [privacyPolicy, termsOfUse]
+      .flatMap((d) => [d.intro, ...d.sections.flatMap((s) => [s.heading, ...s.body])])
+      .join('\n')
+    expect(text).toContain('+91 77519 37581')
+    expect(text).not.toMatch(/placeholder|lorem|\[.*\]/i)
   })
 })
 

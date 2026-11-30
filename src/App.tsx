@@ -1,36 +1,26 @@
+import { Navigate, Route, Routes } from 'react-router'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
-import { Coaching } from './components/sections/Coaching'
-import { CredentialsStrip } from './components/sections/CredentialsStrip'
-import { DpTable } from './components/sections/DpTable'
-import { Faq } from './components/sections/Faq'
-import { FinalCta } from './components/sections/FinalCta'
-import { Hero } from './components/sections/Hero'
-import { Patterns } from './components/sections/Patterns'
-import { Questions } from './components/sections/Questions'
-import { Reviews } from './components/sections/Reviews'
-import { WhoICoach } from './components/sections/WhoICoach'
-import { WhyOneOnOne } from './components/sections/WhyOneOnOne'
+import { ScrollManager } from './components/layout/ScrollManager'
+import { privacyPolicy, termsOfUse } from './data/legal'
 import { useTheme } from './hooks/useTheme'
+import { HomePage } from './pages/HomePage'
+import { LegalPage } from './pages/LegalPage'
 
 export default function App() {
   const { theme, toggle } = useTheme()
 
   return (
     <>
+      <ScrollManager />
       <Header theme={theme} onToggleTheme={toggle} />
       <main>
-        <Hero />
-        <CredentialsStrip />
-        <Questions />
-        <WhoICoach />
-        <WhyOneOnOne />
-        <Patterns />
-        <DpTable />
-        <Coaching />
-        <Reviews />
-        <Faq />
-        <FinalCta />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path={privacyPolicy.path} element={<LegalPage doc={privacyPolicy} />} />
+          <Route path={termsOfUse.path} element={<LegalPage doc={termsOfUse} />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
       <Footer />
     </>

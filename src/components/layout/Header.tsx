@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { NAV_LINKS, WHATSAPP_URL } from '../../data/site'
 import type { Theme } from '../../hooks/useTheme'
 import { MoonIcon, SunIcon, WhatsAppIcon } from '../common/icons'
@@ -13,7 +14,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   return (
     <header className="header">
       <div className="header__inner container">
-        <a href="#top" className="logo" aria-label="MENTOR4U home">
+        <Link to="/#top" className="logo" aria-label="MENTOR4U home">
           <span className="logo__mark">
             M4<span className="logo__orb" aria-hidden="true" />
           </span>
@@ -23,14 +24,14 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
               _
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav className="header__nav" aria-label="Primary">
           <div className="header__links">
             {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href}>
+              <Link key={link.href} to={`/${link.href}`}>
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
           <button

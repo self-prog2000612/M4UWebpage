@@ -14,5 +14,7 @@ export const NAV_LINKS = [
   { href: '#who', label: 'Who it’s for' },
   { href: '#intuition', label: 'See the intuition' },
   { href: '#coaching', label: 'Coaching' },
-  { href: '#reviews', label: 'Reviews' },
 ] as const
+
+/** Contact shown in the legal pages. */
+export const WHATSAPP_DISPLAY = '+91 77519 37581'

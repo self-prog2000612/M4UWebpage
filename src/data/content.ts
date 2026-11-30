@@ -81,19 +81,6 @@ export const COACHING_FACTS = [
   { title: 'Parents informed', copy: 'Progress discussed on request' },
 ] as const
 
-/**
- * NOTE: these are still the design's placeholder reviews. Replace with real,
- * permissioned testimonials before release.
- */
-export const REVIEWS = [
-  { tag: '[Student · Masters, UK]', quote: '[Placeholder — a genuine review in the student’s own words.]', who: '[Name] · [University]' },
-  { tag: '[Working professional · US]', quote: '[Placeholder — how their problem-solving changed.]', who: '[Name] · [Role]' },
-  { tag: '[Parent]', quote: '[Placeholder — a parent’s message, shared with permission.]', who: '[Parent] · [City]' },
-  { tag: '[Graduate]', quote: '[Placeholder — their learning journey in one or two lines.]', who: '[Name] · [Context]' },
-  { tag: '[Video review]', quote: '[Placeholder — a 30-second video testimonial, when available.]', who: '[Name] · [Context]' },
-  { tag: '[Student · beginner]', quote: '[Placeholder — what clicked for them first.]', who: '[Name] · [College]' },
-] as const
-
 export const FAQS = [
   { q: 'How do I enquire about coaching?', a: 'Message me on WhatsApp. I reply personally, we discuss your level and goals, and agree a class time.' },
   { q: 'Can a parent message on a student’s behalf?', a: 'Yes. Parents are welcome to get in touch first and stay informed about progress.' },
